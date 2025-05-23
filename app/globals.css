@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  @keyframes tcp-send {
+    0% {
+      width: 0%;
+    }
+    40% {
+      width: 100%;
+    }
+    100% {
+      width: 100%;
+    }
+  }
+
+  @keyframes tcp-ack {
+    0% {
+      width: 0%;
+    }
+    40% {
+      width: 0%;
+    }
+    60% {
+      width: 100%;
+    }
+    100% {
+      width: 100%;
+    }
+  }
+
+  @keyframes udp-send {
+    0% {
+      width: 0%;
+    }
+    40% {
+      width: 100%;
+    }
+    100% {
+      width: 100%;
+    }
+  }
+
+  @keyframes udp-lost {
+    0% {
+      width: 0%;
+    }
+    30% {
+      width: 60%;
+      opacity: 1;
+    }
+    40% {
+      width: 60%;
+      opacity: 0;
+    }
+    100% {
+      width: 60%;
+      opacity: 0;
+    }
+  }
+}
