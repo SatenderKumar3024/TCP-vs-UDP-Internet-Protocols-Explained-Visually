@@ -4,7 +4,7 @@
 
 ## Scope
 
-This is a visual networking education application, not a packet capture, network benchmark, socket implementation or backend service. The application uses five predefined React scenes and a separate deterministic browser laboratory. No database, user account system, API route or WebSocket is required by these features.
+This is a visual networking education application, not a packet capture, network benchmark, socket implementation or backend service. The new hosting configuration serves the standalone lab directly at the website root. The existing Next.js application is preserved as legacy source; the diagrams below describe both retained React navigation and the active standalone lab. The application uses five predefined React scenes and a separate deterministic browser laboratory. No database, user account system, API route or WebSocket is required by these features.
 
 ## System context
 
@@ -95,6 +95,6 @@ At completion, Next is disabled. Changing protocol or scenario clears the counte
 
 ## Operation and limitations
 
-The repository has a Next.js App Router application and pnpm lockfile. The original README links a Vercel deployment; branch deployment is not automatically proven by committing source. The static lab can also run directly from a local HTML file, independent of Next.js. The return-to-application link assumes hosting at the application root.
+The repository has a Next.js App Router application and pnpm lockfile. The original README links a Vercel deployment; branch deployment is not automatically proven by committing source. The static lab can also run directly from a local HTML file, independent of Next.js. The static lab contains its own overview, stack diagram, experiment controls and references. The Vercel configuration skips dependency installation and publishes public/ only.
 
 Build and release status is recorded in [validation](validation.md). There is no verified continuous deployment, monitoring, database, authentication, financial execution or real packet measurement pipeline.
