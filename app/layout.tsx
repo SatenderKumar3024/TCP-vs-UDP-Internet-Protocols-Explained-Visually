@@ -2,9 +2,8 @@ import type { Metadata } from 'next'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'v0 App',
-  description: 'Created with v0',
-  generator: 'v0.dev',
+  title: 'TCP vs UDP | Internet Protocols Explained Visually',
+  description: 'Learn TCP and UDP through visual comparisons and interactive transport protocol experiments by Satender Kumar.',
 }
 
 export default function RootLayout({
