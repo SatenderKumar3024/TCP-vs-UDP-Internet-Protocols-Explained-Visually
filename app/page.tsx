@@ -11,9 +11,6 @@ import {
   Info,
   Globe,
   ExternalLink,
-  FileText,
-  Download,
-  Printer,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
@@ -22,15 +19,6 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import Link from "next/link"
 import { Badge } from "@/components/ui/badge"
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip"
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "@/components/ui/dialog"
 
 export default function TCPvsUDPComparison() {
   const [currentScene, setCurrentScene] = useState(0)
@@ -46,30 +34,30 @@ export default function TCPvsUDPComparison() {
     {
       id: 2,
       title: "TCP – The Reliable Mailman",
-      description: "TCP ensures every packet is delivered and received correctly",
+      description: "TCP provides a reliable, ordered byte stream",
       explanation:
-        "TCP (Transmission Control Protocol) establishes a connection and confirms delivery of every packet. It's like a phone call where both parties connect before communication begins.",
+        "TCP (Transmission Control Protocol) establishes a connection and uses acknowledgments and retransmissions to provide reliable, ordered byte delivery; a connection can still fail. It's like a phone call where both parties connect before communication begins.",
     },
     {
       id: 3,
       title: "UDP – The Paper Plane Thrower",
-      description: "UDP sends data quickly without waiting for confirmation",
+      description: "UDP sends independent datagrams without transport-level acknowledgments",
       explanation:
         "UDP (User Datagram Protocol) sends packets without establishing a connection or confirming delivery. It's like sending a postcard — no confirmation of delivery.",
     },
     {
       id: 4,
       title: "Side-by-Side Comparison",
-      description: "TCP: Reliable but Slower | UDP: Faster but Less Reliable",
+      description: "TCP: Reliable byte stream | UDP: Best-effort datagrams",
       explanation:
-        "TCP guarantees delivery but has more overhead. UDP is faster but some packets may be lost. Choose TCP for important data (like files or emails) and UDP for real-time applications (like video calls or gaming).",
+        "TCP provides reliable, ordered bytes with additional protocol mechanisms. UDP has lower base overhead but no built-in loss recovery. Actual performance depends on the application and network.",
     },
     {
       id: 5,
       title: "When to Use Each Protocol",
       description: "Choosing the right protocol for your application",
       explanation:
-        "Use TCP when data integrity and delivery are critical. Use UDP when speed is more important than reliability.",
+        "Use TCP for reliable ordered streams. Use UDP when datagram semantics or application-managed delivery are appropriate.",
     },
   ]
 
@@ -147,11 +135,11 @@ export default function TCPvsUDPComparison() {
             <Tooltip>
               <TooltipTrigger asChild>
                 <div className="inline-flex items-center bg-green-100 text-green-800 px-3 py-1 rounded-full font-medium">
-                  <CheckCircle size={16} className="mr-1" /> 100% Delivery Rate
+                  <CheckCircle size={16} className="mr-1" /> Illustrative successful delivery
                 </div>
               </TooltipTrigger>
               <TooltipContent>
-                <p>TCP guarantees delivery of all packets</p>
+                <p>TCP recovers many losses, but a connection can still fail.</p>
               </TooltipContent>
             </Tooltip>
           </TooltipProvider>
@@ -186,7 +174,7 @@ export default function TCPvsUDPComparison() {
             </div>
             <div className="w-1/2 flex items-center">
               <div className="h-2 bg-green-500 animate-[udp-send_1.5s_infinite] flex-grow"></div>
-              <div className="ml-2 text-xs font-semibold bg-green-100 px-1.5 py-0.5 rounded">70%</div>
+              <div className="ml-2 text-xs font-semibold bg-green-100 px-1.5 py-0.5 rounded">Received</div>
             </div>
           </div>
 
@@ -196,7 +184,7 @@ export default function TCPvsUDPComparison() {
             </div>
             <div className="w-1/2 flex items-center">
               <div className="h-2 bg-green-500 animate-[udp-send_1.5s_infinite_0.3s] flex-grow"></div>
-              <div className="ml-2 text-xs font-semibold bg-green-100 px-1.5 py-0.5 rounded">89%</div>
+              <div className="ml-2 text-xs font-semibold bg-green-100 px-1.5 py-0.5 rounded">Received</div>
             </div>
           </div>
 
@@ -206,7 +194,7 @@ export default function TCPvsUDPComparison() {
             </div>
             <div className="w-1/2 flex items-center">
               <div className="h-2 bg-green-500 animate-[udp-lost_1.5s_infinite_0.6s] flex-grow"></div>
-              <div className="ml-2 text-xs font-semibold bg-yellow-100 px-1.5 py-0.5 rounded">0%</div>
+              <div className="ml-2 text-xs font-semibold bg-yellow-100 px-1.5 py-0.5 rounded">Lost</div>
             </div>
           </div>
 
@@ -216,7 +204,7 @@ export default function TCPvsUDPComparison() {
             </div>
             <div className="w-1/2 flex items-center">
               <div className="h-2 bg-green-500 animate-[udp-send_1.5s_infinite_0.9s] flex-grow"></div>
-              <div className="ml-2 text-xs font-semibold bg-green-100 px-1.5 py-0.5 rounded">100%</div>
+              <div className="ml-2 text-xs font-semibold bg-green-100 px-1.5 py-0.5 rounded">Received</div>
             </div>
           </div>
         </div>
@@ -226,7 +214,7 @@ export default function TCPvsUDPComparison() {
             <Tooltip>
               <TooltipTrigger asChild>
                 <div className="inline-flex items-center bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full font-medium">
-                  <XCircle size={16} className="mr-1" /> 75% Delivery Rate
+                  <XCircle size={16} className="mr-1" /> Example: 3 of 4 delivered
                 </div>
               </TooltipTrigger>
               <TooltipContent>
@@ -247,7 +235,7 @@ export default function TCPvsUDPComparison() {
         <h4 className="font-semibold mt-3">📌 Overview:</h4>
         <ul className="list-disc pl-5 space-y-1">
           <li>Connection-oriented protocol.</li>
-          <li>Guarantees reliable, ordered, and error-checked delivery of data between applications.</li>
+          <li>Provides reliable, ordered byte delivery with error detection; persistent failures may terminate the connection.</li>
           <li>Think of it like a phone call — both parties connect before communication begins.</li>
         </ul>
 
@@ -263,7 +251,7 @@ export default function TCPvsUDPComparison() {
             <tbody>
               <tr>
                 <td className="border border-blue-200 px-2 py-1 font-medium">Reliability</td>
-                <td className="border border-blue-200 px-2 py-1">Ensures packets are delivered and re-sent if lost.</td>
+                <td className="border border-blue-200 px-2 py-1">Detects loss and retransmits missing bytes; connection failure remains possible.</td>
               </tr>
               <tr>
                 <td className="border border-blue-200 px-2 py-1 font-medium">Connection Setup</td>
@@ -271,7 +259,7 @@ export default function TCPvsUDPComparison() {
               </tr>
               <tr>
                 <td className="border border-blue-200 px-2 py-1 font-medium">Order Guarantee</td>
-                <td className="border border-blue-200 px-2 py-1">Packets arrive in the same order they were sent.</td>
+                <td className="border border-blue-200 px-2 py-1">The receiving application reads bytes in order, even if segments arrive out of order.</td>
               </tr>
               <tr>
                 <td className="border border-blue-200 px-2 py-1 font-medium">Flow Control</td>
@@ -308,7 +296,7 @@ export default function TCPvsUDPComparison() {
 
         <h4 className="font-semibold mt-3">📦 Use Cases:</h4>
         <ul className="list-disc pl-5 space-y-1">
-          <li>Web browsing (HTTP/HTTPS)</li>
+          <li>Web browsing (HTTP/1.1 and HTTP/2; HTTP/3 uses QUIC over UDP)</li>
           <li>Email (SMTP, IMAP, POP3)</li>
           <li>File transfers (FTP, SFTP)</li>
           <li>Remote login (SSH, Telnet)</li>
@@ -326,7 +314,7 @@ export default function TCPvsUDPComparison() {
           <div>
             <h4 className="font-semibold">❌ Cons:</h4>
             <ul className="list-disc pl-5 space-y-1">
-              <li>Slower due to connection setup and error correction.</li>
+              <li>Connection setup and loss recovery can add latency.</li>
               <li>More resource-intensive (CPU, memory).</li>
               <li>Larger header (more overhead).</li>
             </ul>
@@ -344,7 +332,7 @@ export default function TCPvsUDPComparison() {
         <h4 className="font-semibold mt-3">📌 Overview:</h4>
         <ul className="list-disc pl-5 space-y-1">
           <li>Connectionless protocol.</li>
-          <li>Fast, low-latency, but unreliable — no guarantees of delivery or order.</li>
+          <li>Low base overhead, with no built-in guarantees of delivery or order.</li>
           <li>Think of it like sending a postcard — no confirmation of delivery.</li>
         </ul>
 
@@ -372,11 +360,11 @@ export default function TCPvsUDPComparison() {
               </tr>
               <tr>
                 <td className="border border-green-200 px-2 py-1 font-medium">No Congestion Control</td>
-                <td className="border border-green-200 px-2 py-1">Fast, but can flood the network.</td>
+                <td className="border border-green-200 px-2 py-1">Applications or higher layers must implement appropriate congestion control.</td>
               </tr>
               <tr>
                 <td className="border border-green-200 px-2 py-1 font-medium">Error Detection</td>
-                <td className="border border-green-200 px-2 py-1">Optional checksum.</td>
+                <td className="border border-green-200 px-2 py-1">Optional in IPv4; generally required in IPv6.</td>
               </tr>
               <tr>
                 <td className="border border-green-200 px-2 py-1 font-medium">Header Size</td>
@@ -446,13 +434,13 @@ export default function TCPvsUDPComparison() {
               </tr>
               <tr>
                 <td className="border border-gray-300 px-3 py-2 font-medium">Ordering</td>
-                <td className="border border-gray-300 px-3 py-2 bg-blue-50">Maintains packet order</td>
+                <td className="border border-gray-300 px-3 py-2 bg-blue-50">Delivers bytes in order</td>
                 <td className="border border-gray-300 px-3 py-2 bg-green-50">No guarantee of order</td>
               </tr>
               <tr>
                 <td className="border border-gray-300 px-3 py-2 font-medium">Speed</td>
-                <td className="border border-gray-300 px-3 py-2 bg-blue-50">Slower due to overhead</td>
-                <td className="border border-gray-300 px-3 py-2 bg-green-50">Faster, low overhead</td>
+                <td className="border border-gray-300 px-3 py-2 bg-blue-50">Depends on path and workload</td>
+                <td className="border border-gray-300 px-3 py-2 bg-green-50">Lower base overhead; performance varies</td>
               </tr>
               <tr>
                 <td className="border border-gray-300 px-3 py-2 font-medium">Use Case</td>
@@ -482,59 +470,15 @@ export default function TCPvsUDPComparison() {
               <tr>
                 <td className="border border-gray-300 px-3 py-2 font-medium">Error Checking</td>
                 <td className="border border-gray-300 px-3 py-2 bg-blue-50">Yes (checksum, sequence, ACKs)</td>
-                <td className="border border-gray-300 px-3 py-2 bg-green-50">Optional checksum only</td>
+                <td className="border border-gray-300 px-3 py-2 bg-green-50">Optional in IPv4; generally required in IPv6</td>
               </tr>
               <tr>
-                <td className="border border-gray-300 px-3 py-2 font-medium">Delivery Rate</td>
-                <td className="border border-gray-300 px-3 py-2 bg-blue-50">100%</td>
-                <td className="border border-gray-300 px-3 py-2 bg-green-50">~75% (varies)</td>
+                <td className="border border-gray-300 px-3 py-2 font-medium">Delivery semantics</td>
+                <td className="border border-gray-300 px-3 py-2 bg-blue-50">Reliable byte stream; failures possible</td>
+                <td className="border border-gray-300 px-3 py-2 bg-green-50">Best effort; no fixed rate</td>
               </tr>
             </tbody>
           </table>
-        </div>
-      </div>
-    )
-  }
-
-  const renderPDFPreview = () => {
-    return (
-      <div className="p-4 bg-white rounded-lg border border-gray-200 shadow-md">
-        <div className="flex items-center justify-between mb-4 pb-2 border-b">
-          <div className="flex items-center gap-2">
-            <FileText className="text-purple-600" size={24} />
-            <h3 className="text-lg font-bold">TCP_vs_UDP_Comparison.pdf</h3>
-          </div>
-          <div className="text-sm text-gray-500">2.4 MB</div>
-        </div>
-
-        <div className="space-y-4">
-          <div className="bg-gray-100 p-3 rounded-lg">
-            <h4 className="font-medium mb-1">Contents:</h4>
-            <ul className="list-disc pl-5 text-sm">
-              <li>TCP vs UDP – Internet Protocols Explained Visually</li>
-              <li>TCP – The Reliable Mailman</li>
-              <li>UDP – The Paper Plane Thrower</li>
-              <li>Side-by-Side Comparison</li>
-              <li>When to Use Each Protocol</li>
-              <li>Detailed Protocol Information</li>
-              <li>Comparison Tables</li>
-            </ul>
-          </div>
-
-          <div className="flex items-center justify-between text-sm">
-            <div>
-              Created by: <span className="font-medium text-purple-600">Satender Kumar</span>
-            </div>
-            <div>Pages: 5</div>
-          </div>
-
-          <div className="flex justify-center mt-4">
-            <img
-              src="/placeholder.svg?height=200&width=300"
-              alt="PDF Preview"
-              className="border border-gray-200 rounded shadow-sm"
-            />
-          </div>
         </div>
       </div>
     )
@@ -565,7 +509,7 @@ export default function TCPvsUDPComparison() {
               </div>
             </div>
 
-            <div className="flex gap-12 mb-8">
+            <div className="flex flex-wrap justify-center gap-4 sm:gap-12 mb-8">
               <div className="flex flex-col items-center gap-3 text-blue-600">
                 <div className="w-28 h-28 bg-blue-600 rounded-lg mx-auto flex items-center justify-center shadow-lg">
                   <Mail size={48} className="text-white" />
@@ -574,7 +518,7 @@ export default function TCPvsUDPComparison() {
                 <div className="flex items-center justify-between w-full">
                   <span className="text-lg">Reliable Delivery</span>
                   <Badge variant="outline" className="bg-green-100 text-green-800 border-green-300 font-medium ml-2">
-                    <CheckCircle size={14} className="mr-1" /> 100%
+                    <CheckCircle size={14} className="mr-1" /> Reliable
                   </Badge>
                 </div>
               </div>
@@ -587,9 +531,9 @@ export default function TCPvsUDPComparison() {
                 </div>
                 <span className="text-2xl font-bold">UDP</span>
                 <div className="flex items-center justify-between w-full">
-                  <span className="text-lg">Fast Delivery</span>
+                  <span className="text-lg">Datagrams</span>
                   <Badge variant="outline" className="bg-yellow-100 text-yellow-800 border-yellow-300 font-medium ml-2">
-                    <XCircle size={14} className="mr-1" /> 75%
+                    <XCircle size={14} className="mr-1" /> Best effort
                   </Badge>
                 </div>
               </div>
@@ -701,7 +645,7 @@ export default function TCPvsUDPComparison() {
                 <h3 className="text-xl font-bold text-blue-700 mb-2">Use TCP When:</h3>
                 <ul className="list-disc pl-5 space-y-2">
                   <li>
-                    You need <strong>guaranteed delivery</strong> of all data
+                    You need a <strong>reliable byte stream</strong> with failure reporting
                   </li>
                   <li>
                     Data must arrive in the <strong>correct order</strong>
@@ -712,9 +656,9 @@ export default function TCPvsUDPComparison() {
                   <li>Examples: Web browsing, email, file transfers</li>
                 </ul>
                 <div className="mt-3 flex justify-between items-center">
-                  <span className="font-medium">Delivery Rate:</span>
+                  <span className="font-medium">Transport service:</span>
                   <Badge variant="outline" className="bg-green-100 text-green-800 border-green-300 font-medium">
-                    <CheckCircle size={14} className="mr-1" /> 100%
+                    <CheckCircle size={14} className="mr-1" /> Reliable
                   </Badge>
                 </div>
               </div>
@@ -723,20 +667,20 @@ export default function TCPvsUDPComparison() {
                 <h3 className="text-xl font-bold text-green-700 mb-2">Use UDP When:</h3>
                 <ul className="list-disc pl-5 space-y-2">
                   <li>
-                    <strong>Speed</strong> is more important than reliability
+                    <strong>Datagram boundaries</strong> or application-managed recovery matter
                   </li>
                   <li>
                     Small data loss is <strong>acceptable</strong>
                   </li>
                   <li>
-                    You need <strong>low latency</strong> transmission
+                    You need control over latency and recovery policy
                   </li>
                   <li>Examples: Video streaming, online gaming, VoIP</li>
                 </ul>
                 <div className="mt-3 flex justify-between items-center">
-                  <span className="font-medium">Delivery Rate:</span>
+                  <span className="font-medium">Transport service:</span>
                   <Badge variant="outline" className="bg-yellow-100 text-yellow-800 border-yellow-300 font-medium">
-                    <XCircle size={14} className="mr-1" /> 75%
+                    <XCircle size={14} className="mr-1" /> Best effort
                   </Badge>
                 </div>
               </div>
@@ -746,46 +690,10 @@ export default function TCPvsUDPComparison() {
               <p className="text-gray-700">{scene.explanation}</p>
             </div>
 
-            <div className="mt-6 flex flex-col items-center">
-              <h3 className="text-xl font-bold mb-3">Download Complete Guide</h3>
-              <p className="text-gray-600 mb-4 text-center">
-                Get the complete TCP vs UDP comparison guide in PDF format for offline reference
-              </p>
-
-              <div className="flex gap-4">
-                <Dialog>
-                  <DialogTrigger asChild>
-                    <Button className="flex items-center gap-2 bg-purple-600 hover:bg-purple-700">
-                      <FileText size={16} />
-                      Preview PDF
-                    </Button>
-                  </DialogTrigger>
-                  <DialogContent className="sm:max-w-md">
-                    <DialogHeader>
-                      <DialogTitle>TCP vs UDP Comparison PDF</DialogTitle>
-                      <DialogDescription>
-                        A complete visual guide to TCP and UDP protocols by Satender Kumar
-                      </DialogDescription>
-                    </DialogHeader>
-                    {renderPDFPreview()}
-                    <DialogFooter className="sm:justify-center">
-                      <Button type="button" variant="secondary" className="flex items-center gap-2">
-                        <Printer size={16} />
-                        Print PDF
-                      </Button>
-                      <Button type="button" className="flex items-center gap-2 bg-purple-600 hover:bg-purple-700">
-                        <Download size={16} />
-                        Download PDF
-                      </Button>
-                    </DialogFooter>
-                  </DialogContent>
-                </Dialog>
-
-                <Button className="flex items-center gap-2 bg-purple-600 hover:bg-purple-700">
-                  <Download size={16} />
-                  Download PDF
-                </Button>
-              </div>
+            <div className="mt-6 rounded-xl border border-purple-200 bg-purple-50 p-5 text-center">
+              <h3 className="text-xl font-bold mb-2">Interactive protocol laboratory</h3>
+              <p className="mb-4 text-gray-700">Explore loss, recovery and failure, then print the reference guide from the laboratory.</p>
+              <a href="/protocol-lab.html" className="inline-flex rounded-lg bg-purple-700 px-4 py-3 font-semibold text-white hover:bg-purple-800">Open lab and printable guide</a>
             </div>
 
             <Button
@@ -810,7 +718,7 @@ export default function TCPvsUDPComparison() {
                     loss (live streaming, gaming)
                   </li>
                   <li>
-                    <strong>Consider hybrid approaches</strong> for applications that need both reliability and speed
+                    <strong>Consider QUIC</strong> for applications that need reliable streams over UDP
                     (like QUIC protocol)
                   </li>
                   <li>
@@ -873,6 +781,10 @@ export default function TCPvsUDPComparison() {
           </div>
         </div>
 
+        <div className="mb-5 rounded-xl border border-indigo-200 bg-indigo-50 p-4 flex flex-wrap items-center justify-between gap-3">
+          <div><p className="font-semibold text-indigo-900">Interactive transport protocol lab</p><p className="text-sm text-indigo-800">Step through handshake, data delivery, packet loss and recovery.</p></div>
+          <a href="/protocol-lab.html" className="rounded-lg bg-indigo-700 px-4 py-2 font-semibold text-white hover:bg-indigo-800">Launch lab →</a>
+        </div>
         <div className="flex-1 overflow-auto">{renderScene()}</div>
 
         <div className="mt-6 pt-4 border-t flex justify-center">
@@ -889,6 +801,7 @@ export default function TCPvsUDPComparison() {
                           : "bg-gray-300 hover:bg-gray-400",
                       )}
                       onClick={() => setCurrentScene(index)}
+                      aria-current={currentScene === index ? "step" : undefined}
                       aria-label={`Go to scene ${index + 1}: ${scene.title}`}
                     />
                   </TooltipTrigger>
