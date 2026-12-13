@@ -1,8 +1,8 @@
 # TCP vs UDP — Internet Protocols Explained Visually
 
-[![TCP vs UDP — visual transport protocol laboratory](docs/diagrams/hero.svg)](https://v0-tcp-vs-udp-explained.vercel.app/)
+[![TCP vs UDP — visual transport protocol laboratory](docs/diagrams/hero.svg)](https://satenderkumar3024.github.io/TCP-vs-UDP-Internet-Protocols-Explained-Visually/)
 
-[![Launch interactive website](https://img.shields.io/badge/Launch-Interactive%20Website-2563eb?style=for-the-badge)](https://v0-tcp-vs-udp-explained.vercel.app/)
+[![Launch interactive website](https://img.shields.io/badge/Launch-3D%20Network%20Studio-2563eb?style=for-the-badge)](https://satenderkumar3024.github.io/TCP-vs-UDP-Internet-Protocols-Explained-Visually/)
 
 **Understand transport protocols through visual stories, interactive experiments and technical diagrams.**
 
@@ -11,19 +11,33 @@
 ![JavaScript](https://img.shields.io/badge/JavaScript-Interactive-f7df1e)
 ![Tests](https://img.shields.io/badge/Node.js-Test%20runner-339933)
 
-> The redesigned website is a dependency-free static learning experience. Vercel is configured to serve it directly, with the original Next.js source retained for reference. Hosted availability depends on successful deployment; see the release status in GitHub.
+> The primary learning experience is a dependency-free 3D presentation served by GitHub Pages from `main:/docs`. The original Next.js source and earlier static lab are preserved for reference.
 
 ## Explore
 
 | Resource | What you will learn |
 |---|---|
-| [Hosted website](https://v0-tcp-vs-udp-explained.vercel.app/) | Interactive learning experience when the latest deployment succeeds |
+| **[Launch 3D Network Studio](https://satenderkumar3024.github.io/TCP-vs-UDP-Internet-Protocols-Explained-Visually/)** | **Six interactive slides, rotatable 3D network, animated packet delivery and recovery** |
+| [3D studio source](docs/index.html) | Self-contained HTML, Canvas 2D perspective renderer and JavaScript |
 | [Interactive lab source](public/protocol-lab.html) | Normal delivery, loss and failure experiments |
 | [Application architecture](docs/architecture.md) | Actual components, state and execution |
 | [Visual protocol guide](docs/protocol-guide.md) | Internet stack, handshakes, streams and datagrams |
 | [Validation and security](docs/validation.md) | Evidence, tests and release gates |
 
-**Try the new lab locally:** clone this branch and open public/protocol-lab.html in your browser. No dependency installation is required. GitHub displays HTML source rather than executing it.
+**Try locally:** clone the repository and open `docs/index.html` in your browser. The earlier lab is in `public/protocol-lab.html`. No dependency installation is required. GitHub displays HTML source rather than executing it.
+
+## 3D guided presentation
+
+| Slide | Interactive visualization |
+|---|---|
+| 01 · Network journey | Client, IP network and server in a rotatable perspective scene |
+| 02 · Protocol stack | Four layered 3D blocks with step-by-step highlighting |
+| 03 · TCP handshake | SYN → SYN-ACK → ACK with direction and control labels |
+| 04 · TCP recovery | Normal delivery, loss/retransmission and persistent failure |
+| 05 · UDP delivery | Datagram transmission, loss and absence of UDP-level recovery |
+| 06 · Comparison | Two parallel TCP and UDP paths with explanatory events |
+
+Use **Play**, **Event**, **Slide**, playback speed and camera orbit controls. The renderer projects real 3D coordinates onto a 2D canvas without external libraries. These are deterministic educational examples, not real packet captures or speed measurements.
 
 ## TCP versus UDP
 
@@ -41,13 +55,13 @@ TCP connections can fail. UDP has no fixed delivery percentage. Neither is unive
 
 ```mermaid
 flowchart TD
-    A["Learner opens website"] --> B["Static HTML learning page"]
+    A["Learner opens website"] --> B["3D presentation / docs/index.html"]
     B --> C["Visual lessons and Internet stack"]
     B --> D["Launch interactive laboratory"]
     D --> E["Select protocol and scenario"]
     E --> F["Generate deterministic events"]
     F --> G["Step through events"]
-    G --> H["Packet label, counters, event log"]
+    G --> H["3D animation, counters, event log"]
     H -->|"Next event"| G
     H -->|"Reset / change selection"| E
     classDef input fill:#dbeafe,stroke:#2563eb,color:#172554
@@ -101,6 +115,7 @@ lib/utils.ts              Class name utility
 public/
   protocol-lab.html       Standalone interactive lab
 docs/
+  index.html              3D presentation and interactive network studio
   architecture.md         Architecture and runtime
   protocol-guide.md       Networking reference
   validation.md           Test evidence and release gates
@@ -113,14 +128,14 @@ pnpm-lock.yaml             Legacy dependency lockfile
 
 ## Run locally and verify
 
-Open public/protocol-lab.html in any modern browser. To serve it locally and run the dependency-free tests:
+Open `docs/index.html` in any modern browser. To serve the studio locally and run the earlier lab's dependency-free tests:
 
 ```sh
 node --test tests/protocol-lab.test.cjs
-python3 -m http.server 8000 --directory public
+python3 -m http.server 8000 --directory docs
 ```
 
-Open http://localhost:8000/protocol-lab.html. The hosting configuration in vercel.json skips dependency installation, runs the native Node tests, serves only public/, and maps the root URL to the lab.
+Open http://localhost:8000/. GitHub Pages is configured to deploy `main:/docs`; the earlier Vercel configuration is retained separately.
 
 The previous Next.js implementation and its lockfile are preserved but are **not part of the static deployment**. Do not deploy that legacy runtime without patching and validating its dependencies. See [validation](docs/validation.md).
 
