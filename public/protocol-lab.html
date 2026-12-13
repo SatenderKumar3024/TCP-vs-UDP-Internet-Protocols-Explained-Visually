@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Explore TCP and UDP with an interactive, deterministic transport protocol laboratory.">
+<title>TCP vs UDP | Interactive Protocol Lab</title>
+<style>
+:root{color-scheme:light dark;--bg:#f1f5f9;--card:#fff;--ink:#142238;--muted:#475569;--line:#cbd5e1;--tcp:#1d4ed8;--udp:#08775e;--bad:#b91c1c;--accent:#4338ca}
+@media(prefers-color-scheme:dark){:root{--bg:#111827;--card:#1e293b;--ink:#f1f5f9;--muted:#cbd5e1;--line:#475569;--tcp:#93c5fd;--udp:#6ee7b7;--bad:#fca5a5;--accent:#a5b4fc}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}main{max-width:1020px;margin:auto;padding:24px}h1{font-size:clamp(2rem,5vw,3rem);line-height:1.1;margin:12px 0}h2,h3{line-height:1.3}a{color:var(--tcp)}.muted{color:var(--muted)}.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:18px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}.chip{border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0}.tcp{border-top:4px solid var(--tcp)}.udp{border-top:4px solid var(--udp)}.controls{display:flex;flex-wrap:wrap;gap:12px;align-items:end}.controls label{display:grid;gap:4px;font-weight:600}select,button{font:inherit;border:1px solid var(--line);border-radius:8px;padding:9px 14px;background:var(--card);color:var(--ink)}button{cursor:pointer;font-weight:600}button.primary{background:#3730a3;color:white;border-color:#3730a3}button:disabled{opacity:.55;cursor:not-allowed}:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.link{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:92px}.endpoint{width:88px;flex-shrink:0;text-align:center;border:2px solid var(--line);border-radius:12px;padding:12px 4px;font-weight:700}.wire{position:relative;flex:1;min-width:0;height:80px;display:grid;place-items:center}.wire::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:2px dashed var(--line)}#packet{position:relative;background:var(--card);border:2px solid var(--tcp);border-radius:8px;padding:6px 10px;font-weight:700;text-align:center;max-width:100%;overflow-wrap:anywhere}#packet[data-kind="loss"]{border-color:var(--bad);color:var(--bad)}#packet[data-kind="udp"]{border-color:var(--udp)}progress{width:100%;accent-color:var(--accent)}ol{padding-left:24px}li{padding:5px 0}li[data-kind="loss"]{color:var(--bad)}li[aria-current="step"]{font-weight:700}.metrics strong{display:block;font-size:1.5rem}table{border-collapse:collapse;width:100%}th,td{text-align:left;border-bottom:1px solid var(--line);padding:8px;vertical-align:top}.table-wrap{overflow:auto}.actions{display:flex;gap:10px;flex-wrap:wrap}.eyebrow{font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--muted)}@media(max-width:420px){main{padding:12px}.panel{padding:14px}.endpoint{width:65px;font-size:.8rem}}@media print{.controls,.actions,.back{display:none}body{background:white;color:black}.panel{break-inside:avoid;border-color:#aaa}a{color:black}}
+</style>
+</head>
+<body>
+<main>
+<header><p class="eyebrow">Networking fundamentals / Interactive laboratory</p><h1>TCP vs UDP</h1><p class="muted">Follow data from sender to receiver. Explore what happens when a transmission is lost, and why transport semantics matter.</p><p class="back"><a href="./">Return to application</a> · Created by Satender Kumar</p></header>
+<section class="grid" aria-label="Protocol overview">
+<div class="panel tcp"><h2>TCP</h2><p>Reliable, ordered byte stream with connection establishment, acknowledgments and retransmission. A connection can still fail.</p></div>
+<div class="panel udp"><h2>UDP</h2><p>Independent datagrams with no built-in delivery, ordering, retransmission or congestion control guarantees.</p></div>
+</section>
+<section class="panel" aria-labelledby="lab-title">
+<h2 id="lab-title">01 / Run an experiment</h2>
+<p class="muted">A deterministic teaching model, not real packets, measured network latency, or a full TCP implementation.</p>
+<div class="controls">
+<label>Protocol<select id="protocol"><option>TCP</option><option>UDP</option></select></label>
+<label>Network scenario<select id="scenario"><option value="normal">Normal delivery</option><option value="loss">First data transmission lost</option><option value="failure">Persistent path failure</option></select></label>
+</div>
+<div class="link" aria-hidden="true"><div class="endpoint">Sender</div><div class="wire"><div id="packet">Ready</div></div><div class="endpoint">Receiver</div></div>
+<p id="status" role="status" aria-live="polite">Ready to start.</p>
+<progress id="progress" value="0" max="1" aria-label="Experiment progress"></progress>
+<div class="actions"><button id="next" class="primary" type="button">Next event</button><button id="reset" type="button">Reset</button><button id="print" type="button">Print / save as PDF</button></div>
+<div class="grid metrics" aria-label="Illustrative counters"><div class="chip"><span>Data attempts</span><strong id="attempts">0</strong></div><div class="chip"><span>Delivered data units</span><strong id="delivered">0</strong></div><div class="chip"><span>Retransmissions</span><strong id="retries">0</strong></div></div>
+<h3>Chronological event log</h3><ol id="log"></ol>
+</section>
+<section class="panel"><h2>02 / Read the result</h2><div class="table-wrap"><table><thead><tr><th scope="col">Property</th><th scope="col">TCP</th><th scope="col">UDP</th></tr></thead><tbody>
+<tr><th scope="row">Application data</th><td>Byte stream</td><td>Datagrams</td></tr>
+<tr><th scope="row">Header</th><td>20–60 bytes</td><td>8 bytes</td></tr>
+<tr><th scope="row">Delivery</th><td>Reliable in-order service; failures possible</td><td>Best effort; loss, duplication and reordering possible</td></tr>
+<tr><th scope="row">Loss recovery</th><td>Built-in retransmission</td><td>Application or higher layer may recover loss</td></tr>
+<tr><th scope="row">Checksum</th><td>Required</td><td>Optional in IPv4; generally required in IPv6</td></tr>
+<tr><th scope="row">Performance</th><td>Depends on workload and path</td><td>Lower base overhead, not always faster</td></tr>
+<tr><th scope="row">Examples</th><td>SSH, HTTP/1.1, HTTP/2</td><td>DNS, RTP, QUIC / HTTP/3</td></tr>
+</tbody></table></div><p><strong>QUIC:</strong> A transport protocol built over UDP that provides reliable streams, congestion control and encryption. DNS can also use TCP.</p></section>
+<section class="panel"><h2>03 / Learn the real mechanisms</h2><p>TCP sequence numbers track bytes, not packet IDs. ACKs normally acknowledge the next expected byte; retransmission uses timers and loss detection. This lab uses one 100-byte unit and one illustrative retry, not actual timing or a full congestion-control model. For TCP failure, the example assumes an established connection whose data transfer subsequently fails. UDP applications may implement their own reliability and congestion control.</p><p>References: <a href="https://www.rfc-editor.org/rfc/rfc9293.html">RFC 9293 (TCP)</a> · <a href="https://www.rfc-editor.org/rfc/rfc768.html">RFC 768 (UDP)</a> · <a href="https://www.rfc-editor.org/rfc/rfc8085.html">RFC 8085 (UDP guidelines)</a> · <a href="https://www.rfc-editor.org/rfc/rfc9000.html">RFC 9000 (QUIC)</a>.</p></section>
+<noscript><p>Enable JavaScript to run the interactive experiment. The comparison and references remain available.</p></noscript>
+</main>
+<script>
+"use strict";
+function model(protocol, scenario) {
+  const tcp = protocol === "TCP";
+  const lost = scenario !== "normal";
+  const failure = scenario === "failure";
+  const e = (label, description, kind, attempts=0, delivered=0, retries=0) => ({label,description,kind,attempts,delivered,retries});
+  const events = tcp ? [
+    e("SYN →","Client requests a connection.","tcp"),
+    e("← SYN-ACK","Server acknowledges and sends its own SYN.","tcp"),
+    e("ACK →","Client acknowledges; connection established.","tcp")
+  ] : [];
+  events.push(e(tcp?"DATA →":"DATAGRAM →",tcp?"Send 100 bytes starting at sequence 1001.":"Send one independent datagram.",tcp?"tcp":"udp",1));
+  if (lost) {
+    events.push(e("× LOST","First data transmission is lost.","loss"));
+    if (tcp) {
+      events.push(e("RETRY →","Loss detection triggers retransmission of the same byte range.","tcp",1,0,1));
+      if (failure) events.push(e("× FAILED","The path remains unavailable. The example ends with a connection error; real retry limits and timings vary.","loss"));
+    } else events.push(e("END","UDP itself does not retry. An application may choose to recover.","loss"));
+  }
+  if (!lost || (tcp && !failure)) {
+    events.push(e(tcp?"RECEIVED":"DATAGRAM RECEIVED",tcp?"Receiver accepts the 100-byte range.":"Receiver obtains the datagram.",tcp?"tcp":"udp",0,1));
+    if(tcp) events.push(e("← ACK 1101","Receiver acknowledges the next expected byte.","tcp"));
+  }
+  return events;
+}
+function totals(events) {
+  return events.reduce((s,e)=>({attempts:s.attempts+e.attempts,delivered:s.delivered+e.delivered,retries:s.retries+e.retries}),{attempts:0,delivered:0,retries:0});
+}
+const $ = id=>document.getElementById(id);
+let events=[], index=0;
+function render() {
+  const event=events[index-1];
+  $("packet").textContent=event?event.label:"Ready";
+  $("packet").dataset.kind=event?event.kind:"";
+  $("status").textContent=event?event.description:"Ready to start.";
+  $("progress").max=events.length;
+  $("progress").value=index;
+  $("next").disabled=index>=events.length;
+  $("next").textContent=index===0?"Start experiment":"Next event";
+  const counts=totals(events.slice(0,index));
+  Object.keys(counts).forEach(key=>{$(key).textContent=String(counts[key]);});
+  $("log").replaceChildren();
+  events.slice(0,index).forEach((item,i)=>{
+    const li=document.createElement("li");
+    li.textContent=item.label+" — "+item.description;
+    li.dataset.kind=item.kind;
+    if(i===index-1)li.setAttribute("aria-current","step");
+    $("log").appendChild(li);
+  });
+}
+function reset(){events=model($("protocol").value,$("scenario").value);index=0;render();}
+$("protocol").addEventListener("change",reset);
+$("scenario").addEventListener("change",reset);
+$("next").addEventListener("click",()=>{if(index<events.length){index++;render();}});
+$("reset").addEventListener("click",reset);
+$("print").addEventListener("click",()=>window.print());
+reset();
+</script>
+</body>
+</html>
