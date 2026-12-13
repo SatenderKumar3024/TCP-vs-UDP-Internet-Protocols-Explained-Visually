@@ -1,19 +1,23 @@
 # TCP vs UDP — Internet Protocols Explained Visually
 
+[![TCP vs UDP — visual transport protocol laboratory](docs/diagrams/hero.svg)](https://v0-tcp-vs-udp-explained.vercel.app/)
+
+[![Launch interactive website](https://img.shields.io/badge/Launch-Interactive%20Website-2563eb?style=for-the-badge)](https://v0-tcp-vs-udp-explained.vercel.app/)
+
 **Understand transport protocols through visual stories, interactive experiments and technical diagrams.**
 
-![Next.js](https://img.shields.io/badge/Next.js-App%20Router-111827)
-![React](https://img.shields.io/badge/React-19-087ea4)
-![TypeScript](https://img.shields.io/badge/TypeScript-5-3178c6)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-3-0891b2)
+![HTML](https://img.shields.io/badge/HTML5-Static-e34f26)
+![CSS](https://img.shields.io/badge/CSS-Responsive-1572b6)
+![JavaScript](https://img.shields.io/badge/JavaScript-Interactive-f7df1e)
+![Tests](https://img.shields.io/badge/Node.js-Test%20runner-339933)
 
-> Enhancement under review. The existing hosted demo is the original version. The new interactive lab is available in source; release is blocked pending security and build verification.
+> The redesigned website is a dependency-free static learning experience. Vercel is configured to serve it directly, with the original Next.js source retained for reference. Hosted availability depends on successful deployment; see the release status in GitHub.
 
 ## Explore
 
 | Resource | What you will learn |
 |---|---|
-| [Existing live demo](https://v0-tcp-vs-udp-explained.vercel.app/) | Original five-scene explanation |
+| [Hosted website](https://v0-tcp-vs-udp-explained.vercel.app/) | Interactive learning experience when the latest deployment succeeds |
 | [Interactive lab source](public/protocol-lab.html) | Normal delivery, loss and failure experiments |
 | [Application architecture](docs/architecture.md) | Actual components, state and execution |
 | [Visual protocol guide](docs/protocol-guide.md) | Internet stack, handshakes, streams and datagrams |
@@ -37,8 +41,8 @@ TCP connections can fail. UDP has no fixed delivery percentage. Neither is unive
 
 ```mermaid
 flowchart TD
-    A["Learner opens application"] --> B["React scene controller"]
-    B --> C["Visual lessons"]
+    A["Learner opens website"] --> B["Static HTML learning page"]
+    B --> C["Visual lessons and Internet stack"]
     B --> D["Launch interactive laboratory"]
     D --> E["Select protocol and scenario"]
     E --> F["Generate deterministic events"]
@@ -77,7 +81,8 @@ Conceptual flow, not a full TCP timer or congestion-control implementation. Appl
 
 ## Features
 
-- Five visual learning scenes and detailed comparison tables.
+- Visual TCP/UDP overview, Internet stack, interactive laboratory and technical comparison.
+- Original five-scene React implementation retained as legacy reference.
 - Six interactive lab scenarios with event log, counters, reset and print controls.
 - Focus indicators, reduced-motion rules and responsive lab layout.
 - Editable Mermaid diagrams and RFC-based explanations.
@@ -101,33 +106,23 @@ docs/
   validation.md           Test evidence and release gates
 tests/
   protocol-lab.test.cjs    Lab tests
-package.json              Dependencies and scripts
-pnpm-lock.yaml             Lockfile
+vercel.json                Static hosting and test gate
+package.json              Legacy Next.js dependencies
+pnpm-lock.yaml             Legacy dependency lockfile
 ```
 
-## Local development
+## Run locally and verify
 
-The full application uses Next.js, React, TypeScript, Tailwind CSS and Lucide icons. Use Node.js 22 and pnpm compatible with lockfile format 9.
-
-```sh
-pnpm install --frozen-lockfile
-pnpm dev
-```
-
-Open http://localhost:3000 or http://localhost:3000/protocol-lab.html. These are local-development addresses, not published demo URLs.
-
-**Security:** baseline dependencies are not approved for public production deployment. Follow the [release checklist](docs/validation.md).
-
-## Verify
+Open public/protocol-lab.html in any modern browser. To serve it locally and run the dependency-free tests:
 
 ```sh
 node --test tests/protocol-lab.test.cjs
-pnpm exec tsc --noEmit
-pnpm lint
-pnpm build
+python3 -m http.server 8000 --directory public
 ```
 
-The last three require installed dependencies and may expose existing configuration errors. Actual test and deployment status is in [validation](docs/validation.md).
+Open http://localhost:8000/protocol-lab.html. The hosting configuration in vercel.json skips dependency installation, runs the native Node tests, serves only public/, and maps the root URL to the lab.
+
+The previous Next.js implementation and its lockfile are preserved but are **not part of the static deployment**. Do not deploy that legacy runtime without patching and validating its dependencies. See [validation](docs/validation.md).
 
 ## Author and contributions
 
